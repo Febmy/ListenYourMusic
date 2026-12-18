@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sonora_bg">#0F1016</color>
+    <color name="sonora_surface">#1B1C26</color>
+    <color name="sonora_primary">#C7B5FF</color>
+    <color name="sonora_on_bg">#F8F7FC</color>
+    <color name="sonora_muted">#A5A5B5</color>
+</resources>

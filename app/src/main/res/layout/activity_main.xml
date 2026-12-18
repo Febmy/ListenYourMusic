@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/sonora_bg"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212">
+
+    <!-- Area Konten Halaman (Home, Search, Library) -->
+    <FrameLayout
+        android:id="@+id/fragmentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingBottom="140dp"
+        android:clipToPadding="false" />
+
+    <!-- BottomSheet Player (Mini Player -> Full Now Playing) -->
+    <FrameLayout
+        android:id="@+id/playerBottomSheet"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:behavior_hideable="false"
+        app:behavior_peekHeight="142dp"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+
+        <!-- Tampilan Full Screen (Awalnya transparan saat collapsed) -->
+        <include
+            android:id="@+id/includeNowPlaying"
+            layout="@layout/layout_now_playing"
+            android:alpha="0"
+            android:visibility="gone" />
+
+        <!-- Tampilan Mini Player (Mengambang tepat di atas BottomNav) -->
+        <include
+            android:id="@+id/includeMiniPlayer"
+            layout="@layout/layout_mini_player"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginHorizontal="10dp" />
+
+    </FrameLayout>
+
+    <!-- Bottom Navigation dengan Efek Blur Kaca Apple Music -->
+    <eightbitlab.com.blurview.BlurView
+        android:id="@+id/blurBottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_gravity="bottom"
+        app:blurOverlayColor="#CC0F1016">
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottomNavigation"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            app:elevation="0dp"
+            app:itemIconTint="@android:color/white"
+            app:itemTextColor="@android:color/white"
+            app:labelVisibilityMode="labeled"
+            app:menu="@menu/bottom_nav_menu" />
+
+    </eightbitlab.com.blurview.BlurView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

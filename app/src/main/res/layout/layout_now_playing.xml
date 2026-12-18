@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootNowPlaying"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_sonora_player"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="36dp"
+    android:paddingBottom="28dp">
+
+    <!-- Tombol Ciutkan Layar (Kiri Atas) -->
+    <ImageButton
+        android:id="@+id/btnFullCollapse"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Tutup Pemutar"
+        android:src="@android:drawable/arrow_down_float"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tint="@color/sonora_on_bg" />
+
+    <!-- Label Sumber Stream (Tengah Atas) -->
+    <TextView
+        android:id="@+id/tvSourceBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:letterSpacing="0.08"
+        android:text="DIPUTAR DARI SONORA"
+        android:textColor="@color/sonora_muted"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/btnFullCollapse"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnFullCollapse" />
+
+    <!-- Cover Art Besar -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardFullArtwork"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="24dp"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="16dp"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnFullCollapse"
+        app:layout_constraintWidth_max="330dp"
+        app:strokeWidth="0dp">
+
+        <ImageView
+            android:id="@+id/ivFullArtwork"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Album Cover"
+            android:scaleType="centerCrop"
+            android:src="@android:drawable/ic_media_play" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Kartu Lirik Sinkron (Menumpuk di area Cover Art saat aktif) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardLyricsContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:cardBackgroundColor="#CC1B1C26"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="16dp"
+        app:layout_constraintBottom_toBottomOf="@id/cardFullArtwork"
+        app:layout_constraintEnd_toEndOf="@id/cardFullArtwork"
+        app:layout_constraintStart_toStartOf="@id/cardFullArtwork"
+        app:layout_constraintTop_toTopOf="@id/cardFullArtwork"
+        app:strokeColor="#33C7B5FF"
+        app:strokeWidth="1dp">
+
+        <ScrollView
+            android:id="@+id/scrollLyrics"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/tvSyncedLyrics"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="10dp"
+                android:text="Memuat lirik..."
+                android:textAlignment="center"
+                android:textColor="@color/sonora_on_bg"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+        </ScrollView>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Judul Lagu -->
+    <TextView
+        android:id="@+id/tvFullTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="12dp"
+        android:ellipsize="marquee"
+        android:singleLine="true"
+        android:text="Judul Lagu"
+        android:textColor="@color/sonora_on_bg"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/btnFullFavorite"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardFullArtwork" />
+
+    <!-- Nama Artis -->
+    <TextView
+        android:id="@+id/tvFullArtist"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="12dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="Nama Artis"
+        android:textColor="@color/sonora_muted"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toStartOf="@id/btnFullFavorite"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvFullTitle" />
+
+    <!-- Tombol Simpan ke Favorite -->
+    <ImageButton
+        android:id="@+id/btnFullFavorite"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Simpan ke Favorit"
+        android:src="@android:drawable/btn_star_big_off"
+        app:layout_constraintBottom_toBottomOf="@id/tvFullArtist"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvFullTitle"
+        app:tint="@color/sonora_primary" />
+
+    <!-- Slider Waktu -->
+    <com.google.android.material.slider.Slider
+        android:id="@+id/sliderProgress"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:valueFrom="0"
+        android:valueTo="100"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvFullArtist"
+        app:thumbColor="@color/sonora_primary"
+        app:trackColorActive="@color/sonora_primary"
+        app:trackColorInactive="#33A5A5B5" />
+
+    <!-- Waktu Berjalan & Total Durasi -->
+    <TextView
+        android:id="@+id/tvCurrentTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0:00"
+        android:textColor="@color/sonora_muted"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/sliderProgress" />
+
+    <TextView
+        android:id="@+id/tvTotalTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="3:45"
+        android:textColor="@color/sonora_muted"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/sliderProgress" />
+
+    <!-- Baris Kontrol Playback: Shuffle, Prev, Play/Pause Ungu Sonora, Next, Repeat -->
+    <ImageButton
+        android:id="@+id/btnFullShuffle"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Acak Lagu"
+        android:src="@android:drawable/ic_menu_rotate"
+        app:layout_constraintBottom_toBottomOf="@id/btnFullPlayPause"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnFullPlayPause"
+        app:tint="@color/sonora_muted" />
+
+    <ImageButton
+        android:id="@+id/btnFullPrev"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Sebelumnya"
+        android:src="@android:drawable/ic_media_previous"
+        app:layout_constraintBottom_toBottomOf="@id/btnFullPlayPause"
+        app:layout_constraintEnd_toStartOf="@id/btnFullPlayPause"
+        app:layout_constraintStart_toEndOf="@id/btnFullShuffle"
+        app:layout_constraintTop_toTopOf="@id/btnFullPlayPause"
+        app:tint="@color/sonora_on_bg" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btnFullPlayPause"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:contentDescription="Play atau Pause"
+        android:src="@android:drawable/ic_media_play"
+        app:backgroundTint="@color/sonora_primary"
+        app:fabCustomSize="68dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvCurrentTime"
+        app:maxImageSize="32dp"
+        app:tint="@color/sonora_bg" />
+
+    <ImageButton
+        android:id="@+id/btnFullNext"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Berikutnya"
+        android:src="@android:drawable/ic_media_next"
+        app:layout_constraintBottom_toBottomOf="@id/btnFullPlayPause"
+        app:layout_constraintEnd_toStartOf="@id/btnFullRepeat"
+        app:layout_constraintStart_toEndOf="@id/btnFullPlayPause"
+        app:layout_constraintTop_toTopOf="@id/btnFullPlayPause"
+        app:tint="@color/sonora_on_bg" />
+
+    <ImageButton
+        android:id="@+id/btnFullRepeat"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Ulangi Lagu"
+        android:src="@android:drawable/ic_menu_revert"
+        app:layout_constraintBottom_toBottomOf="@id/btnFullPlayPause"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btnFullPlayPause"
+        app:tint="@color/sonora_muted" />
+
+    <!-- Tombol Lirik Sinkron (Kiri Bawah) -->
+    <ImageButton
+        android:id="@+id/btnFullLyrics"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Tampilkan Lirik"
+        android:src="@android:drawable/ic_menu_edit"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:tint="@color/sonora_muted" />
+
+    <!-- Tombol Antrean (Kanan Bawah) -->
+    <ImageButton
+        android:id="@+id/btnFullQueue"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Daftar Antrean"
+        android:src="@android:drawable/ic_menu_sort_by_size"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:tint="@color/sonora_muted" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
